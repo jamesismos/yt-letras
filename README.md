@@ -26,6 +26,6 @@ A seção **Compre um café** no painel contém Pix e Bitcoin. O apoio é volunt
 
 ## Desenvolvimento
 
-Arquivos principais: `manifest.json` declara a extensão e os serviços; `popup.html` e `style.css` definem a interface; `popup.js` implementa pesquisa e tradução. Sem dependências de compilação. Execute `node --test` para testes automatizados. Antes de publicar, teste em uma sessão real com letras disponíveis, resultados ausentes e cotas atingidas.
+Arquivos principais: `manifest.json` declara a extensão e os serviços; `popup.html` e `style.css` definem a interface; `popup.js` implementa pesquisa e tradução. Sem dependências de compilação. Execute `node --test --test-isolation=none` para testes automatizados. Antes de publicar, teste em uma sessão real com letras disponíveis, resultados ausentes e cotas atingidas.
 
 Licença MIT. Este projeto não é afiliado ao YouTube ou Google.
