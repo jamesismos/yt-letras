@@ -1,9 +1,9 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const status = message => { $('status').textContent = message; };
-const save = () => chrome.storage.local.set({ source: $('source').value, target: $('target').value, provider: $('provider').value, key: $('key').value });
-for (const id of ['source', 'target', 'provider', 'key']) $(id).addEventListener('change', () => { $('key-wrap').hidden = $('provider').value !== 'libre'; save(); });
-chrome.storage.local.get(['source', 'target', 'provider', 'key'], values => { for (const [key, value] of Object.entries(values)) if ($(key) && value) $(key).value = value; $('key-wrap').hidden = $('provider').value !== 'libre'; });
+const save = () => chrome.storage.local.set({ source: $('source').value, target: $('target').value, provider: $('provider').value });
+for (const id of ['source', 'target', 'provider']) $(id).addEventListener('change', () => { $('key-wrap').hidden = $('provider').value !== 'libre'; save(); });
+chrome.storage.local.get(['source', 'target', 'provider'], values => { for (const [key, value] of Object.entries(values)) if ($(key) && value) $(key).value = value; $('key-wrap').hidden = $('provider').value !== 'libre'; });
 chrome.tabs.query({active: true, currentWindow: true}, tabs => { const tab = tabs[0]; if (tab && /^https:\/\/(www\.|music\.)?youtube\.com\//.test(tab.url || '')) $('query').value = (tab.title || '').replace(/\s*-\s*YouTube(?: Music)?\s*$/i, ''); });
 $('search').addEventListener('click', async () => {
   const q = $('query').value.trim(); if (!q) return status('Digite uma música ou artista.');
@@ -17,9 +17,8 @@ function chunks(text, limit = 450) { const parts = []; let part = ''; for (const
 $('translate').addEventListener('click', async () => {
   const text = $('lyrics').value.trim(), source = $('source').value, target = $('target').value, provider = $('provider').value;
   if (!text) return status('Escolha ou cole uma letra primeiro.'); if (source === target) return status('Escolha idiomas diferentes.');
-  if (provider === 'libre' && !$('key').value.trim()) return status('Informe sua chave do LibreTranslate.com.');
   $('translate').disabled = true; $('translated').value = ''; status('Traduzindo…'); save();
-  try { let result = ''; if (provider === 'libre') { const response = await fetch('https://libretranslate.com/translate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({q:text, source, target, format:'text', api_key:$('key').value.trim()})}); const data = await response.json(); if (!response.ok || !data.translatedText) throw new Error(data.error || `erro ${response.status}`); result = data.translatedText; }
+  try { let result = ''; if (provider === 'libre') { const response = await fetch('http://127.0.0.1:5000/translate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({q:text, source, target, format:'text'})}); const data = await response.json(); if (!response.ok || !data.translatedText) throw new Error(data.error || `erro ${response.status}`); result = data.translatedText; }
     else { const parts = chunks(text); for (let i = 0; i < parts.length; i++) { status(`Traduzindo trecho ${i + 1} de ${parts.length}…`); const url = 'https://api.mymemory.translated.net/get?' + new URLSearchParams({q:parts[i], langpair:`${source}|${target}`}); const response = await fetch(url); const data = await response.json(); if (!response.ok || data.responseStatus !== 200 || !data.responseData?.translatedText) throw new Error(data.responseDetails || `erro ${response.status}`); result += data.responseData.translatedText; } }
     $('translated').value = result; status('Tradução concluída. Confira o sentido e a versão da música.');
   } catch (error) { status(`Não foi possível traduzir: ${error.message}. Tente outro serviço ou mais tarde.`); } finally { $('translate').disabled = false; }

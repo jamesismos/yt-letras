@@ -3,7 +3,17 @@
   "name": "Letras Livres para YouTube",
   "version": "0.1.0",
   "description": "Busque e traduza letras enquanto assiste ao YouTube ou YouTube Music.",
-  "permissions": ["activeTab", "storage"],
-  "host_permissions": ["https://lrclib.net/*", "https://api.mymemory.translated.net/*", "https://libretranslate.com/*"],
-  "action": {"default_popup": "popup.html", "default_title": "Letras Livres"}
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://lrclib.net/*",
+    "https://api.mymemory.translated.net/*",
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Letras Livres"
+  }
 }

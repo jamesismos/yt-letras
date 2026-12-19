@@ -16,9 +16,9 @@ Pode pesquisar qualquer título manualmente ou colar texto no campo. Confira art
 
 A busca consulta [LRCLIB](https://lrclib.net/); não existem garantias de cobertura ou correspondência. Você pode colar uma letra que tenha direito de usar. **Nem todo vídeo tem letra disponível e não há garantia de tradução para todo conteúdo.** Não contorna bloqueios ou limites do YouTube.
 
-Por padrão a tradução usa [MyMemory](https://mymemory.translated.net/), serviço de terceiros com cotas e disponibilidade próprias. Também oferece [LibreTranslate.com](https://libretranslate.com/), que exige chave própria; seu uso pode ser pago. A extensão é gratuita, mas não controla preços, cotas ou a continuidade desses serviços.
+Por padrão a tradução usa [MyMemory](https://mymemory.translated.net/), serviço de terceiros com cotas e disponibilidade próprias. Também oferece [LibreTranslate](https://docs.libretranslate.com/) instalado no seu computador em `127.0.0.1:5000`, sem chave nem assinatura; exige instalar o serviço e seus modelos. A extensão é gratuita, sem servidor contratado pelo autor; a opção MyMemory tem cota gratuita e não há garantia de disponibilidade.
 
-Ao buscar, o texto da busca é enviado ao LRCLIB; ao clicar em traduzir, a letra é enviada ao tradutor selecionado. A extensão não envia dados antes dessas ações. Preferências e chave são guardadas localmente no navegador, sem criptografia especial; evite usar uma chave sensível em computador compartilhado. O título da aba ativa do YouTube pode preencher a busca. A tradução automática pode errar, alterar versos ou quebras de linha.
+Ao buscar, o texto da busca é enviado ao LRCLIB; ao clicar em traduzir, a letra é enviada ao tradutor selecionado. A extensão não envia dados antes dessas ações. As preferências ficam guardadas localmente no navegador. O título da aba ativa do YouTube pode preencher a busca. A tradução automática pode errar, alterar versos ou quebras de linha.
 
 ## Apoie
 
