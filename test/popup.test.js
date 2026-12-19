@@ -9,6 +9,7 @@ function harness(fetch) {
   const chrome = {storage:{local:{set(){},get(_keys,cb){cb({})}}},tabs:{query(_q,cb){cb([{url:'https://www.youtube.com/watch?v=1',title:'Song - YouTube'}])}}};
   const ctx = vm.createContext({document,chrome,fetch,URLSearchParams,encodeURIComponent});
   vm.runInContext(fs.readFileSync('popup.js','utf8'),ctx);
+  for (const id of ['lyrics','translated','status','results']) document.getElementById(id);
   nodes.source.value='en'; nodes.target.value='pt'; nodes.provider.value='mymemory';
   return {nodes,ctx};
 }
