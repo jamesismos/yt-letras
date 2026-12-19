@@ -1,0 +1,4 @@
+README-DEV.md
+.env*
+node_modules/
+*.zip

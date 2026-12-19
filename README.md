@@ -1,0 +1,31 @@
+# Letras Livres para YouTube
+
+Extensão gratuita e de código aberto para **Chrome, Chromium, Brave e Edge**: busque uma letra e peça sua tradução enquanto navega no YouTube ou YouTube Music. O painel abre pelo ícone da extensão; esta versão ainda não exibe letras sincronizadas dentro do vídeo.
+
+## Instalar
+
+1. Baixe o projeto pelo GitHub em **Code → Download ZIP** e extraia a pasta.
+2. Abra `chrome://extensions` (no Edge, `edge://extensions`; no Brave, `brave://extensions`).
+3. Ative **Modo do desenvolvedor** e clique em **Carregar sem compactação**.
+4. Selecione a pasta extraída que contém `manifest.json` e fixe o ícone na barra.
+5. Abra uma música no YouTube, clique no ícone, confira a busca e selecione uma letra. Escolha os idiomas e clique em **Traduzir letra**.
+
+Pode pesquisar qualquer título manualmente ou colar texto no campo. Confira artista e álbum antes de selecionar. Mantenha o painel aberto até terminar: fechá-lo pode interromper a busca ou tradução.
+
+## Fontes, tradução e privacidade
+
+A busca consulta [LRCLIB](https://lrclib.net/); não existem garantias de cobertura ou correspondência. Você pode colar uma letra que tenha direito de usar. **Nem todo vídeo tem letra disponível e não há garantia de tradução para todo conteúdo.** Não contorna bloqueios ou limites do YouTube.
+
+Por padrão a tradução usa [MyMemory](https://mymemory.translated.net/), serviço de terceiros com cotas e disponibilidade próprias. Também oferece [LibreTranslate.com](https://libretranslate.com/), que exige chave própria; seu uso pode ser pago. A extensão é gratuita, mas não controla preços, cotas ou a continuidade desses serviços.
+
+Ao buscar, o texto da busca é enviado ao LRCLIB; ao clicar em traduzir, a letra é enviada ao tradutor selecionado. A extensão não envia dados antes dessas ações. Preferências e chave são guardadas localmente no navegador, sem criptografia especial; evite usar uma chave sensível em computador compartilhado. O título da aba ativa do YouTube pode preencher a busca. A tradução automática pode errar, alterar versos ou quebras de linha.
+
+## Apoie
+
+A seção **Compre um café** no painel contém Pix e Bitcoin. O apoio é voluntário.
+
+## Desenvolvimento
+
+Arquivos principais: `manifest.json` declara a extensão e os serviços; `popup.html` e `style.css` definem a interface; `popup.js` implementa pesquisa e tradução. Sem dependências de compilação. Execute `node --test` para testes automatizados. Antes de publicar, teste em uma sessão real com letras disponíveis, resultados ausentes e cotas atingidas.
+
+Licença MIT. Este projeto não é afiliado ao YouTube ou Google.
