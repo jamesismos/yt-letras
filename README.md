@@ -1,5 +1,7 @@
 # Letras Livres para YouTube
 
+[English](docs/README-en.md) · [Español](docs/README-es.md) · [Русский](docs/README-ru.md) · Português
+
 Extensão gratuita e de código aberto para **Chrome, Chromium, Brave e Edge**: busque uma letra e peça sua tradução enquanto navega no YouTube ou YouTube Music. O painel abre pelo ícone da extensão; esta versão ainda não exibe letras sincronizadas dentro do vídeo.
 
 ## Instalar
