@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- Outer dark pixel frame -->
+  <rect x="1" y="0" width="14" height="16" fill="#24070a"/>
+  <rect x="0" y="1" width="16" height="14" fill="#24070a"/>
+  <!-- Red badge body -->
+  <rect x="1" y="1" width="14" height="14" fill="#d61f2c"/>
+  <!-- 8-bit bevel highlight & shadow -->
+  <rect x="2" y="1" width="12" height="1" fill="#ff5e69"/>
+  <rect x="1" y="2" width="1" height="12" fill="#ff4754"/>
+  <rect x="2" y="14" width="12" height="1" fill="#8f0f19"/>
+  <rect x="14" y="2" width="1" height="12" fill="#8f0f19"/>
+  <!-- Note pixel shadow -->
+  <rect x="6" y="4" width="7" height="2" fill="#52080e"/>
+  <rect x="6" y="6" width="1" height="5" fill="#52080e"/>
+  <rect x="12" y="6" width="1" height="5" fill="#52080e"/>
+  <rect x="3" y="10" width="4" height="3" fill="#52080e"/>
+  <rect x="9" y="10" width="4" height="3" fill="#52080e"/>
+  <!-- Beamed eighth note (cream white pixels) -->
+  <rect x="5" y="3" width="8" height="2" fill="#fff7f0"/>
+  <rect x="5" y="5" width="8" height="1" fill="#ffe1e3"/>
+  <rect x="5" y="5" width="2" height="5" fill="#fff7f0"/>
+  <rect x="11" y="5" width="2" height="5" fill="#fff7f0"/>
+  <rect x="3" y="9" width="4" height="3" fill="#fff7f0"/>
+  <rect x="2" y="10" width="5" height="1" fill="#fff7f0"/>
+  <rect x="3" y="12" width="3" height="1" fill="#ffe1e3"/>
+  <rect x="9" y="9" width="4" height="3" fill="#fff7f0"/>
+  <rect x="8" y="10" width="5" height="1" fill="#fff7f0"/>
+  <rect x="9" y="12" width="3" height="1" fill="#ffe1e3"/>
+  <!-- Subtle pixel shine -->
+  <rect x="3" y="9" width="1" height="1" fill="#ffffff"/>
+  <rect x="9" y="9" width="1" height="1" fill="#ffffff"/>
+</svg>
