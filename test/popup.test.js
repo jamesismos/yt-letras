@@ -2,6 +2,15 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
+test('usa o mesmo ícone colorido do favicon na extensão',()=>{
+ const m=JSON.parse(fs.readFileSync('manifest.json','utf8'));
+ assert.deepEqual(m.icons,m.action.default_icon);
+ for(const [size,path] of Object.entries(m.icons)){
+  assert.ok(fs.existsSync(path),`ícone ${size} ausente`);
+  const png=fs.readFileSync(path); assert.equal(png.subarray(1,4).toString(),'PNG');
+  assert.equal(png.readUInt32BE(16),Number(size)); assert.equal(png.readUInt32BE(20),Number(size));
+ }
+});
 function harness(fetch) {
   const nodes = {};
   const node = () => ({value:'', textContent:'', hidden:false, disabled:false, children:[], handlers:{}, addEventListener(k,f){this.handlers[k]=f}, replaceChildren(){this.children=[]}, append(n){this.children.push(n)}});
