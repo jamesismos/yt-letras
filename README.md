@@ -2,7 +2,7 @@
 
 [English](docs/README-en.md) · [Español](docs/README-es.md) · [Русский](docs/README-ru.md) · Português
 
-Extensão gratuita e de código aberto para **Chrome, Chromium, Brave e Edge**: busque uma letra e peça sua tradução enquanto navega no YouTube ou YouTube Music. O painel abre pelo ícone da extensão; esta versão ainda não exibe letras sincronizadas dentro do vídeo.
+Extensão gratuita e de código aberto para **Chrome, Chromium, Brave e Edge**: reconhece o título do vídeo no YouTube e procura uma letra no LRCLIB. Quando encontra, mostra a letra junto ao player: ao lado do vídeo no modo normal e abaixo no modo teatro. O botão **Ocultar letra / Exibir letra** recolhe o conteúdo sem fechar o painel. Resultados alternativos podem ser escolhidos no próprio painel.
 
 ## Instalar
 
@@ -10,7 +10,8 @@ Extensão gratuita e de código aberto para **Chrome, Chromium, Brave e Edge**: 
 2. Abra `chrome://extensions` (no Edge, `edge://extensions`; no Brave, `brave://extensions`).
 3. Ative **Modo do desenvolvedor** e clique em **Carregar sem compactação**.
 4. Selecione a pasta extraída que contém `manifest.json` e fixe o ícone na barra.
-5. Abra uma música no YouTube, clique no ícone, confira a busca e selecione uma letra. Escolha os idiomas e clique em **Traduzir letra**.
+5. Abra uma música no YouTube com a extensão ativa. A letra aparece automaticamente quando há correspondência no LRCLIB. Confira título e artista, pois pode haver versões diferentes.
+6. Para traduzir ou fazer uma busca manual, clique no ícone da extensão e use o popup.
 
 Pode pesquisar qualquer título manualmente ou colar texto no campo. Confira artista e álbum antes de selecionar. Mantenha o painel aberto até terminar: fechá-lo pode interromper a busca ou tradução.
 
@@ -20,7 +21,7 @@ A busca consulta [LRCLIB](https://lrclib.net/); não existem garantias de cobert
 
 Por padrão a tradução usa [MyMemory](https://mymemory.translated.net/), serviço de terceiros com cotas e disponibilidade próprias. Também oferece [LibreTranslate](https://docs.libretranslate.com/) instalado no seu computador em `127.0.0.1:5000`, sem chave nem assinatura; exige instalar o serviço e seus modelos. A extensão é gratuita, sem servidor contratado pelo autor; a opção MyMemory tem cota gratuita e não há garantia de disponibilidade.
 
-Ao buscar, o texto da busca é enviado ao LRCLIB; ao clicar em traduzir, a letra é enviada ao tradutor selecionado. A extensão não envia dados antes dessas ações. As preferências ficam guardadas localmente no navegador. O título da aba ativa do YouTube pode preencher a busca. A tradução automática pode errar, alterar versos ou quebras de linha.
+Ao abrir uma página de vídeo com a extensão ativa, o título do vídeo é enviado ao LRCLIB para buscar uma letra. Ao clicar em traduzir no popup, a letra é enviada ao tradutor selecionado. As preferências ficam guardadas localmente no navegador. A tradução automática pode errar, alterar versos ou quebras de linha.
 
 ## Apoie
 
