@@ -2,7 +2,7 @@
 
 [English](docs/README-en.md) · [Español](docs/README-es.md) · [Русский](docs/README-ru.md) · Português
 
-Extensão gratuita e de código aberto para **Chrome, Chromium, Brave e Edge**: reconhece o título do vídeo no YouTube e procura uma letra no LRCLIB. Quando encontra, mostra a letra junto ao player: ao lado do vídeo no modo normal e abaixo no modo teatro. O botão **Ocultar letra / Exibir letra** recolhe o conteúdo sem fechar o painel. Resultados alternativos podem ser escolhidos no próprio painel.
+Extensão gratuita e de código aberto para **Chrome, Chromium, Brave e Edge**: analisa título e canal como pistas independentes, tenta extrair artista e música do título e busca a letra com campos separados. Quando encontra, mostra a letra na coluna ao lado do vídeo no modo normal e abaixo do player no modo teatro. Você pode corrigir artista/título, escolher outra versão e definir os idiomas de origem e destino da tradução. **Ocultar letra / Exibir letra** recolhe o conteúdo sem fechar o painel.
 
 ## Instalar
 
@@ -22,7 +22,7 @@ A busca consulta [LRCLIB](https://lrclib.net/); não existem garantias de cobert
 
 Por padrão a tradução usa [MyMemory](https://mymemory.translated.net/), serviço de terceiros com cotas e disponibilidade próprias. Também oferece [LibreTranslate](https://docs.libretranslate.com/) instalado no seu computador em `127.0.0.1:5000`, sem chave nem assinatura; exige instalar o serviço e seus modelos. A extensão é gratuita, sem servidor contratado pelo autor; a opção MyMemory tem cota gratuita e não há garantia de disponibilidade.
 
-Ao abrir uma página de vídeo com a extensão ativa, o título do vídeo é enviado ao LRCLIB para buscar uma letra. Ao clicar em traduzir na página de configurações, a letra é enviada ao tradutor selecionado. As preferências ficam guardadas localmente no navegador. A tradução automática pode errar, alterar versos ou quebras de linha.
+Ao abrir uma página de vídeo com a extensão ativa, título e nome do canal são enviados ao LRCLIB em campos separados. O LRCLIB não informa o idioma da letra; o painel permite escolher idioma de origem e destino da tradução. A letra é enviada ao tradutor quando você clica em **Traduzir**. As preferências ficam guardadas localmente no navegador. A tradução automática pode errar, alterar versos ou quebras de linha.
 
 ## Apoie
 
