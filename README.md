@@ -11,7 +11,8 @@ Extensão gratuita e de código aberto para **Chrome, Chromium, Brave e Edge**: 
 3. Ative **Modo do desenvolvedor** e clique em **Carregar sem compactação**.
 4. Selecione a pasta extraída que contém `manifest.json` e fixe o ícone na barra.
 5. Abra uma música no YouTube com a extensão ativa. A letra aparece automaticamente quando há correspondência no LRCLIB. Confira título e artista, pois pode haver versões diferentes.
-6. Para traduzir ou fazer uma busca manual, clique no ícone da extensão e use o popup.
+6. No vídeo, clicar no ícone da extensão reexibe a letra se você a ocultou. Fora de um vídeo, o ícone abre o YouTube em uma nova aba.
+7. Para busca manual e tradução, clique em **Configurações** no painel da letra. A página abre em uma aba própria. Também pode ser aberta em `chrome://extensions` → Letras Livres → **Opções da extensão**.
 
 Pode pesquisar qualquer título manualmente ou colar texto no campo. Confira artista e álbum antes de selecionar. Mantenha o painel aberto até terminar: fechá-lo pode interromper a busca ou tradução.
 
@@ -21,7 +22,7 @@ A busca consulta [LRCLIB](https://lrclib.net/); não existem garantias de cobert
 
 Por padrão a tradução usa [MyMemory](https://mymemory.translated.net/), serviço de terceiros com cotas e disponibilidade próprias. Também oferece [LibreTranslate](https://docs.libretranslate.com/) instalado no seu computador em `127.0.0.1:5000`, sem chave nem assinatura; exige instalar o serviço e seus modelos. A extensão é gratuita, sem servidor contratado pelo autor; a opção MyMemory tem cota gratuita e não há garantia de disponibilidade.
 
-Ao abrir uma página de vídeo com a extensão ativa, o título do vídeo é enviado ao LRCLIB para buscar uma letra. Ao clicar em traduzir no popup, a letra é enviada ao tradutor selecionado. As preferências ficam guardadas localmente no navegador. A tradução automática pode errar, alterar versos ou quebras de linha.
+Ao abrir uma página de vídeo com a extensão ativa, o título do vídeo é enviado ao LRCLIB para buscar uma letra. Ao clicar em traduzir na página de configurações, a letra é enviada ao tradutor selecionado. As preferências ficam guardadas localmente no navegador. A tradução automática pode errar, alterar versos ou quebras de linha.
 
 ## Apoie
 

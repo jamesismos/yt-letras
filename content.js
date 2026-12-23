@@ -30,6 +30,7 @@
           * { box-sizing:border-box; }
           .panel { border:1px solid #3f3f3f; border-radius:12px; background:#181818; overflow:hidden; }
           header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border-bottom:1px solid #333; }
+          .actions { display:flex; align-items:center; gap:8px; }
           h2 { margin:0; color:#f1f1f1; font-size:15px; font-weight:600; }
           button,select { color:#f1f1f1; background:#282828; border:1px solid #555; border-radius:8px; font:inherit; padding:7px 10px; }
           button { cursor:pointer; } button:hover,select:hover { background:#383838; }
@@ -42,7 +43,7 @@
           @media (max-width:600px) { .lyrics { max-height:300px; } }
         </style>
         <section class="panel" aria-label="Letra da música">
-          <header><h2>Letra</h2><button class="toggle" type="button" aria-expanded="true">Ocultar letra</button></header>
+          <header><h2>Letra</h2><div class="actions"><button class="settings" type="button">Configurações</button><button class="toggle" type="button" aria-expanded="true">Ocultar letra</button></div></header>
           <div class="body"><p class="status" role="status" aria-live="polite">Reconhecendo a música…</p>
             <div class="content" hidden><div class="meta"></div><select class="choose" aria-label="Escolher versão da letra" hidden></select><div class="lyrics"></div></div>
           </div>
@@ -53,6 +54,7 @@
         applyVisibility();
         chrome.storage.local.set({ lyricsPanelVisible: lyricsVisible });
       });
+      shadow.querySelector('.settings').addEventListener('click', () => chrome.runtime.openOptionsPage());
       shadow.querySelector('.choose').addEventListener('change', event => showResult(Number(event.target.value)));
       if (results.length) {
         const select = shadow.querySelector('.choose');
@@ -142,6 +144,14 @@
 
   document.addEventListener('yt-navigate-finish', () => setTimeout(findLyrics, 500));
   document.addEventListener('yt-page-data-updated', () => setTimeout(findLyrics, 300));
+  chrome.runtime.onMessage.addListener(message => {
+    if (message?.type !== 'show-lyrics-panel') return;
+    lyricsVisible = true;
+    chrome.storage.local.set({ lyricsPanelVisible: true });
+    ensurePanel();
+    applyVisibility();
+    findLyrics();
+  });
   new MutationObserver(() => {
     if (host && !host.isConnected) host = null;
     if (ensurePanel()) applyVisibility();
