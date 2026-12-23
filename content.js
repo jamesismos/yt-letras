@@ -135,26 +135,27 @@
     }
   }
 
+  findLyrics();
   chrome.storage.local.get(['lyricsPanelVisible'], value => {
     lyricsVisible = value.lyricsPanelVisible !== false;
     ensurePanel();
     applyVisibility();
-    findLyrics();
   });
 
   document.addEventListener('yt-navigate-finish', () => setTimeout(findLyrics, 500));
   document.addEventListener('yt-page-data-updated', () => setTimeout(findLyrics, 300));
   chrome.runtime.onMessage.addListener(message => {
-    if (message?.type !== 'show-lyrics-panel') return;
+    if (message?.type !== 'pin-lyrics-panel') return;
     lyricsVisible = true;
     chrome.storage.local.set({ lyricsPanelVisible: true });
     ensurePanel();
     applyVisibility();
-    findLyrics();
   });
   new MutationObserver(() => {
     if (host && !host.isConnected) host = null;
-    if (ensurePanel()) applyVisibility();
+    if (ensurePanel()) {
+      applyVisibility();
+      if (videoNow() !== queryVideo) findLyrics();
+    }
   }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['theater'] });
-  setInterval(findLyrics, 1500);
 })();

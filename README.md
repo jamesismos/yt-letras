@@ -11,7 +11,7 @@ Extensão gratuita e de código aberto para **Chrome, Chromium, Brave e Edge**: 
 3. Ative **Modo do desenvolvedor** e clique em **Carregar sem compactação**.
 4. Selecione a pasta extraída que contém `manifest.json` e fixe o ícone na barra.
 5. Abra uma música no YouTube com a extensão ativa. A letra aparece automaticamente quando há correspondência no LRCLIB. Confira título e artista, pois pode haver versões diferentes.
-6. No vídeo, clicar no ícone da extensão reexibe a letra se você a ocultou. Fora de um vídeo, o ícone abre o YouTube em uma nova aba.
+6. A busca começa automaticamente ao abrir ou trocar de vídeo, sem clique. No vídeo, clicar no ícone apenas fixa/reexibe o painel se você o ocultou. Fora de um vídeo, o ícone abre o YouTube em uma nova aba.
 7. Para busca manual e tradução, clique em **Configurações** no painel da letra. A página abre em uma aba própria. Também pode ser aberta em `chrome://extensions` → Letras Livres → **Opções da extensão**.
 
 Pode pesquisar qualquer título manualmente ou colar texto no campo. Confira artista e álbum antes de selecionar. Mantenha o painel aberto até terminar: fechá-lo pode interromper a busca ou tradução.

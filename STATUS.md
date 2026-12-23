@@ -9,7 +9,7 @@ Atualizado em 2026-12-23.
 - Inclui controle para ocultar/exibir o texto, persistido no armazenamento local, e seletor para escolher entre resultados encontrados.
 - O popup continua disponível para busca manual e tradução.
 - README e páginas do site atualizados para explicar o comportamento automático e o envio do título ao LRCLIB.
-- O clique no ícone não abre mais popup: dentro de um vídeo do YouTube, reexibe o painel; fora dele, abre o YouTube em uma nova aba. A busca manual e tradução ficam na página de opções, aberta pelo botão Configurações do painel ou pelos detalhes da extensão.
+- A busca inicia ao abrir/trocar de vídeo, sem depender de clique. O clique no ícone não inicia uma busca: dentro de um vídeo do YouTube, fixa/reexibe o painel; fora dele, abre o YouTube em uma nova aba. Busca manual e tradução ficam na página de opções.
 
 ## Validação e pendências
 
